@@ -1,0 +1,22 @@
+name: encyclopedia
+
+services:
+  api:
+    build: .
+    environment:
+      DATABASE_URL: sqlite:////app/encyclopedia.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./encyclopedia.db:/app/encyclopedia.db
+
+  frontend:
+    build:
+      context: ./web/frontend
+      dockerfile: Dockerfile
+    depends_on:
+      - api
+    environment:
+      VITE_API_URL: http://api:8000
+    ports:
+      - "5173:5173"
